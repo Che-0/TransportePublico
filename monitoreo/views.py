@@ -16,6 +16,8 @@ from .serializers import TelemetriaInputSerializer, RegistroPasoSerializer
 from .services.geofencing import evaluar_geocercas
 
 class TelemetriaAPIView(APIView):
+    authentication_classes = []  # Evita que choque con la cookie de /admin/ (CSRF)
+    permission_classes = []
     def post(self, request):
         serializer = TelemetriaInputSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
